@@ -1,0 +1,6 @@
+# arquivos que nunca devem entrar neste repositório
+*.db
+*.sqlite
+data/
+*.env
+.env
