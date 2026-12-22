@@ -23,7 +23,15 @@ Cada cliente manda a planilha de apontamentos de um jeito: horas extras em colun
 | ![Funcionários e lançamentos](images/tela1.png) | ![O que falta](images/tela2.png) |
 | ![E-mail ao cliente](images/tela3.png) | ![Recibo PF](images/recibo_pf.png) |
 
-As três primeiras são ilustrações montadas para este showcase, no estilo da interface. O recibo é um PDF real gerado pela ferramenta com dados inventados.
+As três primeiras são capturas da demonstração interativa deste repositório (simulação no estilo da interface, com dados inventados). O recibo é um PDF real gerado pela ferramenta com dados inventados.
+
+## Experimente (demonstração interativa)
+
+**[Baixar `Lume_Demo.html`](demo/Lume_Demo.html)** (na página do arquivo, clique em *Download raw file*) e abra com dois cliques no navegador. Funciona offline.
+
+Para abrir como app no Windows, veja [`app/`](app/): é um `LumeDemo.exe` com janela própria, igual ao app de área de trabalho com o ícone do Lume (baixe pela aba *Releases*, ou gere com `app/gerar_demo_exe.bat`).
+
+É uma simulação com dados fictícios, no mesmo visual do Lume (barra lateral, modo noite e abas): dá para conferir funcionários, resolver pendências, responder observações, ver o e-mail ao cliente se montar, ver o boletim da empresa e editar os dias de um recibo. Não é o programa real: o instalador e o código do Lume Folha não são distribuídos, porque embutem regras e tabelas de uso interno.
 
 ## Demonstração
 

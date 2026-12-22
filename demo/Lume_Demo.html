@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Lume Folha (demonstração)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--noite:#3B2F5C;--ameixa:#6B4FA8;--lavanda:#A07BDB;--lilas:#D9C7F5;--rosa:#F7C6DD;--menta:#D8F3EA;--estrela:#FFD98A;
+--fundo:#1A1530;--cartao:#2A2142;--cartao2:#352B55;--campo:#221A3A;--borda:#5A4A8A;--texto:#F2EBFF;--suave:#C9B8F0;--destaque:#D8C2FF;--rosa-t:#FFC2DC;
+--erro-f:#4D2139;--erro-t:#FFD6E6;--aviso-f:#4A3517;--aviso-t:#FFE3BF;--info-f:#2E2B63;--info-t:#E0D8FF;--ok-f:#1C4036;--ok-t:#CDF5E4}
+body.dia{--fundo:#FDFBFF;--cartao:#FFFFFF;--cartao2:#F6EFFF;--campo:#FFFFFF;--borda:#D9C7F5;--texto:#3B2F5C;--suave:#6B5A8E;--destaque:#6B4FA8;--rosa-t:#B03A7A;
+--erro-f:#FFE3EE;--erro-t:#8A1F52;--aviso-f:#FFF1D6;--aviso-t:#7A4B00;--info-f:#ECE6FF;--info-t:#3B2F8A;--ok-f:#D8F3EA;--ok-t:#14573F}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:'Nunito','Segoe UI','Trebuchet MS',sans-serif;background:var(--fundo);color:var(--texto);display:flex;font-size:15px;line-height:1.5}
+aside{width:270px;flex:none;background:linear-gradient(180deg,#4A3A78 0%,#7A5FB5 45%,#C79BD8 85%,#F2B8D2 100%);box-shadow:4px 0 24px rgba(107,79,168,.18);padding:22px 16px;overflow:auto;color:#FFF8FE}
+.ceu{font-size:.85rem;letter-spacing:.35em;color:#FFE9A8}.logo{display:flex;align-items:center;gap:.6rem;margin-top:6px}.logo i{font-style:normal;font-size:30px;background:rgba(255,255,255,.2);border-radius:14px;width:46px;height:46px;display:flex;align-items:center;justify-content:center}
+.marca{font-size:1.65rem;font-weight:800}.sub{font-size:.85rem;opacity:.92;margin:.3rem 0 1rem}
+aside a{display:block;padding:.55rem .85rem;border-radius:999px;margin-bottom:4px;cursor:pointer;transition:.18s;color:#FFF8FE;text-decoration:none}
+aside a:hover{background:rgba(255,255,255,.14);transform:translateX(3px)}aside a.on{background:rgba(255,255,255,.26);box-shadow:0 4px 14px rgba(59,47,92,.18)}
+.tog{margin-top:1.4rem;font-size:.9rem;cursor:pointer;user-select:none}
+main{flex:1;overflow:auto;padding:30px 36px;max-width:1350px}
+.hero{position:relative;overflow:hidden;padding:1.5rem 1.8rem;border-radius:28px;margin-bottom:1.4rem;background:linear-gradient(120deg,#7A5FB5 0%,#A07BDB 40%,#E3A6CF 80%,#FFC9B5 100%);box-shadow:0 12px 30px rgba(160,123,219,.25)}
+.hero h1{margin:0;color:#fff;font-size:2.05rem;font-weight:800;text-shadow:0 2px 8px rgba(59,47,92,.18)}.hero p{margin:.35rem 0 0;color:#FFF6FB;font-weight:600}
+.hero .c{position:absolute;right:1.6rem;top:.9rem;color:#FFE9A8;letter-spacing:.5em;animation:b 3s ease-in-out infinite}@keyframes b{50%{opacity:.45}}
+h3{font-weight:800;margin:1.1rem 0 .5rem;color:var(--destaque)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--borda);margin:1rem 0;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:var(--suave);padding:.7rem 1rem;cursor:pointer;font:inherit;font-weight:700;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--rosa-t);border-bottom-color:var(--rosa-t);background:var(--cartao2);border-radius:10px 10px 0 0}
+.card{background:var(--cartao);border:1px solid var(--borda);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.met{display:flex;gap:12px;margin:10px 0 4px;flex-wrap:wrap}.met div{background:var(--cartao2);border:1px solid var(--borda);border-radius:16px;padding:10px 18px;min-width:150px}.met b{display:block;font-size:1.7rem}.met span{color:var(--suave);font-size:.85rem}
+.al{border-radius:12px;padding:.7rem 1rem;margin:.5rem 0;font-size:.93rem}.erro{background:var(--erro-f);color:var(--erro-t)}.aviso{background:var(--aviso-f);color:var(--aviso-t)}.info{background:var(--info-f);color:var(--info-t)}.ok{background:var(--ok-f);color:var(--ok-t)}
+.selo{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:700;margin-left:8px;vertical-align:middle}.s-ok{background:var(--ok-f);color:var(--ok-t)}.s-p{background:var(--erro-f);color:var(--erro-t)}
+.nm{font-size:1.05rem;font-weight:800}.ini{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--estrela);color:#3B2F5C;font-weight:800;align-items:center;justify-content:center;margin-right:10px;font-size:.8rem}
+.lab{font-weight:800;margin:.8rem 0 .2rem}table{width:100%;border-collapse:collapse;margin-top:6px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--borda);font-size:.93rem}th{color:var(--suave)}
+button.b,.btn{background:var(--cartao2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:.45rem 1.1rem;cursor:pointer;font:inherit;font-weight:700;margin:4px 8px 4px 0}
+button.b:hover{border-color:var(--rosa-t);color:var(--rosa-t)}button.b.on{background:var(--ok-f);color:var(--ok-t);border-color:var(--ok-t)}
+button.pri{background:linear-gradient(120deg,#7A5FB5,#E3A6CF);color:#fff;border:0}
+input,select{background:var(--campo);color:var(--texto);border:1px solid var(--borda);border-radius:10px;padding:.5rem .7rem;font:inherit}
+.rad label{margin-right:16px;cursor:pointer;display:inline-block}.rad input{accent-color:#E3A6CF}
+.cap{color:var(--suave);font-size:.85rem}.up{border:2px dashed var(--borda);border-radius:16px;padding:16px;background:var(--campo)}
+.mail{background:#fff;color:#222;border-radius:12px;padding:20px;font:14px/1.5 Arial}.mail h4{margin:12px 0 4px;color:#1c4a8a}.rec{background:#fff;color:#111;border-radius:8px;padding:16px;font:13px Arial}.rec td,.rec th{color:#111;border-color:#ccc}
+.badge{display:inline-block;border-radius:8px;padding:1px 8px;font-size:.78rem;background:var(--cartao2);border:1px solid var(--borda);color:var(--suave);margin-left:6px}
+.demo{position:fixed;right:14px;bottom:10px;background:var(--aviso-f);color:var(--aviso-t);border-radius:999px;padding:5px 14px;font-size:.78rem;opacity:.95}
+</style></head><body>
+<aside><div class="ceu">⋆ ✦ ⋆ ✧ ⋆</div><div class="logo"><i>🌙</i><div class="marca">Lume Folha</div></div><div class="sub">sua folha, iluminada e quentinha ✨</div>
+<div id="nav"></div><div class="sub" style="margin-top:1.2rem">☾ seus arquivos ficam só no seu computador</div>
+<div class="tog" onclick="document.body.classList.toggle('dia');render()">🌙 Modo noite <span id="mn"></span></div></aside>
+<main id="main"></main><div class="demo">demonstração · dados fictícios</div>
+<script>
+const P=[["Início","🌙"],["Processar apontamento","✨"],["Boletim digital","📜"],["Regras do Lume","🔮"],["Catálogo de eventos","📚"]];
+const S={pg:0,ab:0,proc:true,conf:{},obs:{},cesta:"",dias:7,email:true,regra:0};
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const hero=(t,p)=>`<div class="hero"><span class="c">✦ ✧ ✦</span><h1>${t}</h1><p>${p}</p></div>`;
+function pend(){const p=[];if(!S.cesta)p.push(1);if(!S.obs.vt)p.push(2);return p}
+function inicio(){return hero("Bem-vinda de volta 🌙","processe o apontamento do mês e confira com calma")+
+`<div class="card"><h3 style="margin-top:0">Como funciona</h3><p>1. Envie a planilha do cliente e o boletim do escritório.<br>2. O Lume lança, avisa o que entendeu e <b>pergunta</b> quando não tem certeza.<br>3. Você confere funcionário por funcionário, responde as dúvidas e baixa o boletim preenchido.</p>
+<button class="b pri" onclick="S.pg=1;render()">✨ Processar apontamento</button></div>
+<div class="card"><div class="al info">Esta é uma demonstração com dados fictícios. Clique em <b>Processar apontamento</b> para ver o resultado já processado, com as abas.</div></div>`}
+function oquefalta(){let h="";const p=pend();
+if(!p.length)return `<div class="al ok">✅ Nada pendente. A folha está pronta para o boletim.</div>`;
+h+=`<p class="cap">Só o que trava a folha, uma vez cada. Resolva aqui sem trocar de aba.</p>`;
+if(!S.cesta)h+=`<div class="card"><span class="ini">ME</span><span class="nm">MARIA EXEMPLO DA SILVA</span><span class="selo s-p">tem pendência</span><div class="al erro">Cesta básica (516) lançada com o valor em branco. Informe o valor.</div>
+Valor: <input id="cv" type="number" step="0.01" placeholder="ex.: 150,00"> <button class="b" onclick="S.cesta=document.getElementById('cv').value||'';render()">Salvar</button></div>`;
+if(!S.obs.vt)h+=`<div class="card"><span class="nm">📝 Observações do cliente</span><div class="al erro">“JOAO DEMONSTRACAO: trocar vale transporte” — o Lume não sabe interpretar (nada lançado). Responda na aba 📝 Observações.</div><button class="b" onclick="S.ab=2;render()">Ir para Observações</button></div>`;return h}
+function funcs(){const c=S.conf;const f=(k,ini,nome,sel,corpo)=>`<div class="card"><span class="ini">${ini}</span><span class="nm">${nome}</span><span class="selo ${sel?'s-ok':'s-p'}">${sel?'conferido':'a conferir'}</span>${corpo}
+<button class="b ${c[k]?'on':''}" onclick="S.conf['${k}']=!S.conf['${k}'];render()">✅ Conferido</button></div>`;
+return `<p class="cap">Exclua, inclua ou altere e clique em ✅ Conferido. Os 🔴 continuam pendentes mesmo conferido.</p>`+
+f("m","ME","MARIA EXEMPLO DA SILVA",c.m,`<div class="lab">📊 Da planilha do cliente</div><div class="al aviso">Observação “10/12 e 18/12”: refere-se às faltas lançadas (532 = 2 dias).</div><div class="lab">📄 Do boletim do escritório</div><div class="al info">Cadastro: FRENTISTA DIURNO · admissão 01/03/2021</div>
+<table><tr><th>Código</th><th>Evento</th><th>Quantidade / Valor</th></tr><tr><td>1200</td><td>HE 50%</td><td>12h00</td></tr><tr><td>532</td><td>Falta</td><td>2 dias</td></tr><tr><td>534</td><td>DSR – Descanso semanal remunerado</td><td>2 dias</td></tr><tr><td>516</td><td>Cesta básica</td><td>${S.cesta?brl(+S.cesta):'<span style="color:var(--rosa-t)">🔴 informe o valor</span>'}</td></tr></table>`)+
+f("j","JD","JOAO DEMONSTRACAO",c.j,`<div class="al info">Cadastro “FRENT.CAIXA DIURNO” e planilha “FRENTISTA CAIXA DIURNO”: abreviação, não é função diferente.</div><table><tr><th>Código</th><th>Evento</th><th>Quantidade</th></tr><tr><td>1201</td><td>HE 50%</td><td>05h00</td></tr></table>`)+
+f("a","AT","ANA TESTE OLIVEIRA",c.a,`<div class="al info">Férias parciais no boletim (01/12 a 10/12): sem integração automática.</div><table><tr><th>Código</th><th>Evento</th><th>Quantidade</th></tr><tr><td>1200</td><td>HE 50%</td><td>03h00</td></tr></table>`)}
+function obs(){const o=S.obs;const op=[["aguardar","⏳ Aguardando"],["ok","✔ Está certo"],["cliente","📧 Perguntar ao cliente"],["ignorar","🚫 Ignorar"],["codigo","✏️ Lançar código"]];
+const r=(k,nome,txt,ent)=>`<div class="card"><div class="nm">${nome}</div><div class="cap">observação · “${txt}”</div><div class="al ${o[k]?'info':'erro'}">${ent}</div><div class="rad">${op.map(([v,t])=>`<label><input type="radio" name="${k}" ${o[k]==v?'checked':''} onchange="S.obs['${k}']='${v}';render()"> ${t}</label>`).join("")}</div></div>`;
+return `<p class="cap">Toda observação do cliente aparece aqui. Veja o que o Lume entendeu e responda.</p>`+
+r("vt","JOAO DEMONSTRACAO","trocar vale transporte","O Lume não sabe interpretar (nada lançado).")+
+`<div class="card"><div class="nm">MARIA EXEMPLO DA SILVA</div><div class="cap">observação · “10/12 e 18/12”</div><div class="al ok">Refere-se às faltas lançadas (532 = 2 dias): dias 10 e 18. Já entendido.</div></div>`+
+`<div class="card"><div class="nm">ANA TESTE OLIVEIRA</div><div class="cap">observação · “RECIBO POR FORA INICIOU EM 11/12 S/ REGISTRO”</div><div class="al info">Recibo PF: ${S.dias} dias = ${brl(2000/30*S.dias*1.3)} (baixe em 🧾 Recibos). Admissão no boletim em 18/12.</div></div>`}
+function email(){const it=[["1) FUNCIONÁRIOS SEM APONTAMENTO","CARLOS MODELO PEREIRA — não veio apontamento. Houve trabalho no mês?"]];
+if(S.obs.vt=="cliente")it.push(["2) DÚVIDAS SOBRE OBSERVAÇÕES","JOAO DEMONSTRACAO — “trocar vale transporte”: qual é a alteração desejada?"]);
+return `<p class="cap">Monta sozinho com o que está pendente e o cliente precisa responder. Em 📝 Observações, escolha “Perguntar ao cliente” para a dúvida entrar aqui.</p><div class="mail"><b>Assunto:</b> Folha 12/2026 – Auto Posto Exemplo – pendências<br><br>Olá! Para fechar a folha de dezembro precisamos de algumas confirmações:${it.map(([t,x])=>`<h4>${t}</h4>• ${x}`).join("")}<br><br>Obrigado!</div>`}
+function bol(){return `<p class="cap">Boletim da empresa (exemplo fictício): só as páginas desta empresa saem no PDF.</p><div class="card"><div class="nm">AUTO POSTO EXEMPLO LTDA <span class="badge">01.9999</span></div><table><tr><th>Matrícula</th><th>Funcionário</th><th>Códigos preenchidos</th></tr><tr><td>000001</td><td>MARIA EXEMPLO DA SILVA</td><td>1200, 532, 534, 516</td></tr><tr><td>000002</td><td>JOAO DEMONSTRACAO</td><td>1201</td></tr><tr><td>000003</td><td>ANA TESTE OLIVEIRA</td><td>1200</td></tr></table>
+<button class="b pri" ${pend().length?'disabled style="opacity:.5"':''}>⬇ Baixar boletim preenchido</button>${pend().length?`<div class="cap">Para liberar: resolva as ${pend().length} pendência(s) em 🎯 O que falta.</div>`:'<div class="cap">Pronto para baixar (na demonstração o arquivo não é gerado).</div>'}</div>`}
+function recibos(){const d=S.dias,b=2000/30*d,pe=b*.3;return `<p class="cap">Recibo de pagamento por fora. Os dias vêm da observação e da admissão do boletim e podem ser editados; o recibo recalcula.</p><div class="card">Dias (editável): <input type="number" min="1" max="31" value="${d}" style="width:80px" onchange="S.dias=Math.max(1,Math.min(31,+this.value||1));render()"></div>
+<div class="rec"><b>AUTO POSTO EXEMPLO LTDA</b> — REF.: PAGAMENTO 12/2026<br>ANA TESTE OLIVEIRA · FRENTISTA DIURNO · admissão 18/12/2026<table><tr><th>Descrição</th><th>Ref.</th><th>Vencimentos</th></tr><tr><td>DIAS TRABALHADOS</td><td>${d},00</td><td>${brl(b)}</td></tr><tr><td>PERICULOSIDADE</td><td>30%</td><td>${brl(pe)}</td></tr></table><p><b>VALOR LÍQUIDO: ${brl(b+pe)}</b> <span style="color:#666">(salário base fictício: R$ 2.000,00)</span></p></div>`}
+function ajustes(){return `<div class="card"><h3 style="margin-top:0">Ajustes do mês</h3><p><label><input type="checkbox" checked> Escala 12x36: não converter a hora noturna</label></p><p><label><input type="checkbox" checked> Menos de 5 minutos de hora extra não é lançado</label></p><p><label><input type="checkbox"> Feriados do estado/cidade: <input value="— nenhum —" style="width:160px"></label></p><div class="cap">Exemplos fictícios de ajustes.</div></div>`}
+function proc(){let h=hero("Processar apontamento ✨","planilha do cliente + boletim do escritório = lançamentos conferidos");
+h+=`<div class="card"><h3 style="margin-top:0">1. Planilha do cliente</h3><div class="up">📎 <b>planilha_exemplo.xlsx</b> <span class="cap">· 12 KB · pronta</span></div>
+<div style="margin-top:10px">Empresa: <select><option>AUTO POSTO EXEMPLO LTDA (01.9999)</option></select> <span class="cap">competência 12/2026</span></div>
+<div style="margin-top:12px"><button class="b pri" onclick="S.proc=true;render()">✨ Processar</button></div></div>`;
+if(!S.proc)return h;const n=pend().length;
+h+=`<div class="met"><div><b>${n}</b><span>🔴 pendências</span></div><div><b>3</b><span>funcionários</span></div><div><b>${Object.values(S.conf).filter(Boolean).length}</b><span>✅ conferidos</span></div></div>`;
+const T=[`🎯 O que falta (${n})`,"👥 Funcionários e lançamentos (3)",`📝 Observações (${S.obs.vt?0:1} aguardando)`,"✉️ E-mail ao cliente","🏢 Boletim da empresa","🧾 Recibos PF (1)","⚙️ Ajustes"];
+h+=`<div class="tabs">${T.map((t,i)=>`<button class="${i==S.ab?'on':''}" onclick="S.ab=${i};render()">${t}</button>`).join("")}</div>`;
+return h+[oquefalta,funcs,obs,email,bol,recibos,ajustes][S.ab]()}
+function boletimdig(){return hero("Boletim digital 📜","quando não há boletim do escritório")+`<div class="card"><div class="al info">Na demonstração esta tela é só ilustrativa: ela monta o boletim em PDF a partir dos lançamentos conferidos.</div></div>`}
+function regras(){const R=[["Quando a escala for 12x36","então não converter o noturno"],["Quando a observação citar “demissão” com data no mês","então não lançar nada (a rescisão lança)"],["Quando o cadastro tiver abreviação (FRENT., ATEND.)","então não perguntar a função"]];
+return hero("Regras do Lume 🔮","ensine o Lume com “quando… então…”")+`<div class="card"><h3 style="margin-top:0">🌟 Regras salvas (exemplos fictícios)</h3>${R.map(([q,e])=>`<div class="al info"><b>${q}</b> → ${e} <span class="badge">Regra confirmada</span></div>`).join("")}</div>`}
+function catalogo(){return hero("Catálogo de eventos 📚","os códigos que o Lume usa para lançar")+`<div class="card"><table><tr><th>Código</th><th>Evento</th></tr><tr><td>1200</td><td>HE 50%</td></tr><tr><td>1201</td><td>HE 50% (caixa)</td></tr><tr><td>516</td><td>Cesta básica</td></tr><tr><td>532</td><td>Falta</td></tr><tr><td>534</td><td>DSR – Descanso semanal remunerado</td></tr></table><div class="cap">Catálogo de exemplo, com poucos eventos fictícios.</div></div>`}
+function render(){document.getElementById("nav").innerHTML=P.map(([n,i],k)=>`<a class="${k==S.pg?'on':''}" onclick="S.pg=${k};render()">${i}  ${n}</a>`).join("");
+document.getElementById("mn").textContent=document.body.classList.contains("dia")?"(desligado)":"(ligado)";
+document.getElementById("main").innerHTML=[inicio,proc,boletimdig,regras,catalogo][S.pg]()}
+render();
+</script></body></html>

@@ -4,3 +4,9 @@
 data/
 *.env
 .env
+
+# gerados pelo gerar_demo_exe.bat (o .exe vai em Releases, não no repositório)
+app/build/
+app/dist/
+*.spec
+__pycache__/
